@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed - EventTicket</title>
+    <link rel="stylesheet" href="confirmation.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="../images/logo.png" alt="EventTicket Logo">
+        </div>
+        <nav>
+            <a href="../home/home.html">Home</a>
+            <a href="../home/home.html">Events</a>
+            <a href="../about/about.html">About</a>
+        </nav>
+        <a href="../checkout/checkout.html">
+            <button class="checkout-btn">Checkout</button>
+        </a>
+    </header>
+
+    <section class="success-hero">
+        <h1>Booking Confirmed! 🎉</h1>
+        <p>Thank you for your purchase. Your tickets are ready below.</p>
+        <p>A confirmation email has been sent (mock).</p>
+    </section>
+
+    <section class="tickets-section">
+        <h2>Your E-Tickets</h2>
+        <div id="ticketList" class="ticket-list">
+            <!-- Tickets will be generated here -->
+        </div>
+
+        <div id="noTickets" class="no-tickets">
+            <p>No tickets found. Please make a booking first.</p>
+            <a href="../home/home.html"><button class="checkout-btn">Back to Home</button></a>
+        </div>
+    </section>
+
+    <footer>
+        <h3 class="temp">About Us</h3>
+        <p>We provide a seamless platform for booking tickets to the best events around the world.</p>
+        <p>&copy; 2025 Online Event Ticket System. All rights reserved.</p>
+        <p>Developed by <span class="temp">Abdullah Gulzaib & Team</span></p>
+    </footer>
+
+<script>
+    const ticketList = document.getElementById('ticketList');
+    const noTickets = document.getElementById('noTickets');
+
+    function loadTickets() {
+        let tickets = JSON.parse(localStorage.getItem('confirmedTickets')) || [];
+
+        // Hide noTickets message by default
+        noTickets.style.display = 'none';
+
+        if (tickets.length === 0) {
+            noTickets.style.display = 'block';
+            return;
+        }
+
+        // Show tickets
+        tickets.forEach(item => {
+            const ticketDiv = document.createElement('div');
+            ticketDiv.classList.add('ticket-card');
+            ticketDiv.innerHTML = `
+                <div class="ticket-header">
+                    <h3>${item.event}</h3>
+                    <img src="../images/QR_code.png" alt="QR Code" class="qr-code">
+
+                </div>
+                <div class="ticket-body">
+                    <p><strong>Date:</strong> ${item.date}</p>
+                    <p><strong>Venue:</strong> ${item.venue}</p>
+                    <p><strong>Buyer:</strong> ${item.name} (${item.email})</p>
+                    <p><strong>Quantity:</strong> ${item.quantity} tickets</p>
+                    <p><strong>Total:</strong> ${item.currency}${item.subtotal}</p>
+                </div>
+                <button class="download-btn" onclick="window.print()">Download / Print Ticket</button>
+            `;
+            ticketList.appendChild(ticketDiv);
+        });
+
+        // Optional: Clear confirmedTickets after showing (so next time fresh)
+        // localStorage.removeItem('confirmedTickets');
+    }
+
+    loadTickets();
+</script>
+</body>
+</html>

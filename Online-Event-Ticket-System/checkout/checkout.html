@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - EventTicket</title>
+    <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="../images/logo.png" alt="EventTicket Logo">
+        </div>
+        <nav>
+            <a href="../home/home.html">Home</a>
+            <a href="../home/home.html">Events</a>
+            <a href="../about/about.html">About</a>
+        </nav>
+        <a href="checkout.html">
+            <button class="checkout-btn active">Checkout</button>
+        </a>
+    </header>
+
+    <section class="checkout-section">
+        <h1>Your Cart</h1>
+        <div id="cartItems" class="cart-items">
+            <!-- Items added by JS -->
+        </div>
+        <div class="total">
+            <h2>Grand Total (in PKR): <span id="grandTotal">0</span></h2>
+        </div>
+
+        <div id="emptyCart" class="empty-cart">
+            <p>Your cart is empty! Go add some tickets.</p>
+            <a href="../home/home.html"><button class="checkout-btn">Back to Home</button></a>
+        </div>
+
+        <div id="paymentForm" class="payment-form">
+            <h2>Payment Details (Mock)</h2>
+            <div class="form-group">
+                <label>Card Holder Name</label>
+                <input type="text" id="cardName" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+                <label>Card Number</label>
+                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Expiry Date</label>
+                    <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" required>
+                </div>
+                <div class="form-group">
+                    <label>CVV</label>
+                    <input type="text" id="cvv" placeholder="123" maxlength="3" required>
+                </div>
+            </div>
+            <button id="confirmBooking">Confirm Booking</button>
+        </div>
+
+        <div id="successMessage" class="success-message" style="display:none;">
+            <h2>Booking Confirmed!</h2>
+            <p>Thank you! Your tickets have been booked. Check your email.</p>
+            <a href="../confirmation/confirmation.html"><button class="checkout-btn">View Confirmation</button></a>
+        </div>
+    </section>
+
+    <footer>
+        <h3 class="temp">About Us</h3>
+        <p>We provide a seamless platform for booking tickets to the best events around the world.</p>
+        <p>&copy; 2025 Online Event Ticket System. All rights reserved.</p>
+        <p>Developed by <span class="temp">Abdul rehman</span></p>
+    </footer>
+
+   <script>
+    const cartItemsDiv = document.getElementById('cartItems');
+    const grandTotalSpan = document.getElementById('grandTotal');
+    const emptyCartDiv = document.getElementById('emptyCart');
+    const paymentFormDiv = document.getElementById('paymentForm');
+    const successDiv = document.getElementById('successMessage');
+    const confirmBtn = document.getElementById('confirmBooking');
+
+    function loadCart() {
+        let cart = JSON.parse(localStorage.getItem('ticketCart')) || [];
+        cartItemsDiv.innerHTML = '';
+        let total = 0;
+
+        if (cart.length === 0) {
+            emptyCartDiv.style.display = 'block';
+            paymentFormDiv.style.display = 'none';
+            grandTotalSpan.textContent = '0';  // Reset total to 0 on empty
+            return;
+        }
+
+        emptyCartDiv.style.display = 'none';
+        paymentFormDiv.style.display = 'block';
+
+   cart.forEach((item, index) => {
+    let subtotalNum = item.subtotal;
+    let convertedSubtotal = subtotalNum;
+    let conversionNote = '';
+
+    if (item.currency === '$') {
+        convertedSubtotal = subtotalNum * 270;  // Tumhara rate 270
+        conversionNote = `<p class="conversion">($${subtotalNum} converted to ₹${convertedSubtotal} at 1$ = ₹ 270)</p>`;
+    }
+    total += convertedSubtotal;  // Grand total ab converted rupees mein
+
+    const itemDiv = document.createElement('div');
+    itemDiv.classList.add('cart-item');
+    itemDiv.innerHTML = `
+        <div class="item-info">
+            <h3>${item.event}</h3>
+            <p>Date: ${item.date} | Venue: ${item.venue}</p>
+            <p>Buyer: ${item.name} (${item.email})</p>
+            <p>Quantity: ${item.quantity} × ${item.currency}${item.price} = ${item.currency}${item.subtotal}</p>
+            ${conversionNote}  <!-- Yeh new line add hogi sirf $ events ke liye -->
+        </div>
+        <button class="remove-btn" data-index="${index}">Remove</button>
+    `;
+    cartItemsDiv.appendChild(itemDiv);
+});
+
+grandTotalSpan.textContent = total;  // Total ab converted rupees mein
+
+        // Remove buttons
+        const removeBtns = document.querySelectorAll('.remove-btn');
+        removeBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = parseInt(e.target.dataset.index);
+                cart.splice(idx, 1);
+                localStorage.setItem('ticketCart', JSON.stringify(cart));
+                loadCart();  // Reload after remove
+            });
+        });
+    }
+
+   confirmBtn.addEventListener('click', () => {
+    if (!document.getElementById('cardName').value || !document.getElementById('cardNumber').value ||
+        !document.getElementById('expiry').value || !document.getElementById('cvv').value) {
+        alert('Please fill all payment details!');
+        return;
+    }
+
+    // Get current cart
+    let cart = JSON.parse(localStorage.getItem('ticketCart')) || [];
+
+    if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+    }
+
+    // Save to confirmedTickets BEFORE clearing cart
+    localStorage.setItem('confirmedTickets', JSON.stringify(cart));
+
+    // Now clear the main cart
+    localStorage.removeItem('ticketCart');
+
+    // Show success
+    paymentFormDiv.style.display = 'none';
+    cartItemsDiv.style.display = 'none';
+    document.querySelector('.total').style.display = 'none';
+    successDiv.style.display = 'block';
+});
+
+    loadCart();
+</script>
+</body>
+</html>

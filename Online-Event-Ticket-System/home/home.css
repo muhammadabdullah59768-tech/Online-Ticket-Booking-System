@@ -1,0 +1,261 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333333;
+}
+
+.hero-parent {
+    background-image: url('../images/mainimg.jpg');  /* Confirm exact name */
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;  
+    
+}
+
+header {
+    height: 10vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    background: linear-gradient(135deg, #3a99ff 0%, #0056b3 100%); /* #007bff se thoda darker shade tak gradient */
+    color: white;
+    transition: all 0.4s ease;
+}
+
+header:hover {
+    background: linear-gradient(135deg, #2476ce 0%, #007bff 100%); /* Hover pe reverse gradient */
+    box-shadow: 0 8px 25px rgba(61, 146, 236, 0.3); /* Soft glow, not too bright */
+}
+.logo img {
+    height: 60px;
+    margin-top: 20px;
+    /* border: 2px solid sienna; */
+}
+header .logo:hover{
+    cursor: pointer;
+}
+nav{
+    /* border: 2px solid wheat; */
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    width: 40%;
+    height: 10vh;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 2rem;
+    font-weight: bold;
+    font-size: 1.5rem;
+    transition: color 0.3s;
+}
+
+nav a:hover, nav a.active {
+    color: #ff5722;
+}
+
+.checkout-btn {
+    background-color: #ff5722;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.8rem;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: 700;
+    transition: background-color 0.3s;
+}
+
+.checkout-btn:hover {
+    background-color: white;
+    color: #ff5722;
+
+}
+
+.hero {
+    /* border: 5px solid black; */
+    height: 90vh;
+    display: flex;
+    /* flex-direction: column; */
+    justify-content: space-around;
+    align-items: center;
+    text-align: center;
+    color: white;
+    width: 100%;
+}
+.hero .container {
+    
+    height: 90%;
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.1); /* Semi-transparent white for glass effect */
+    border-radius: 20px;
+    backdrop-filter: blur(10px); /* Glassmorphism blur */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    transition: all 0.5s ease;
+}
+
+.hero .container:hover {
+    transform: translateY(-15px) scale(1.03); /* Lift + slight zoom */
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 15px 40px rgba(113, 224, 243, 0.5);
+}
+.hero h1 {
+    font-size: 3rem;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.5rem;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+}
+.hero .Event_img {
+    height: 90%;
+    width: 40%;
+    background-image: url('../images/mainimg.png'); /* Your image */
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    transition: all 0.5s ease;
+    overflow: hidden;
+}
+
+.hero .Event_img:hover {
+    transform: translateY(-15px) scale(1.03); /* Same lift + zoom as container */
+    box-shadow: 0 15px 40px rgba(113, 224, 243, 0.5); /* Same blue-tinted glow */
+}
+
+/* Rest of your styles for events and footer (add later) */
+
+/* Responsive */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+    nav {
+        margin: 1rem 0;
+    }
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    .hero p {
+        font-size: 1.2rem;
+    }
+}
+
+.events-section {
+    padding: 3rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.events-section h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+    color: #007bff;
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.event-card {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: all 0.4s ease; /* Smooth transition for both transform and shadow */
+}
+
+.event-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 15px 35px rgba(0, 123, 255, 0.25); /* Soft blue glow using #007bff (rgba(0,123,255,0.25)) */
+}
+
+.event-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.card-content h3 {
+    margin-bottom: 0.8rem;
+    color: #333333;
+}
+
+.card-content p {
+    margin-bottom: 1.2rem;
+    color: #333333;
+}
+
+.event-card button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.8rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+
+.event-card button:hover {
+    background-color: #ff5722;
+}
+
+footer {
+    background-color: #007bff;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+}
+
+footer h3 {
+    margin-bottom: 1rem;
+}
+.temp {
+    color: #ff5722; /* Accent orange to stand out */
+    font-weight: bold;
+    font-size: 1.2rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    letter-spacing: 1px;
+}
+/* Responsive */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+    nav {
+        margin-top: 1rem;
+    }
+    nav a {
+        margin: 0 1rem;
+    }
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+}
